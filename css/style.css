@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #a2d2ff, #bde0fe, #cdb4db);
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.stat {
+  text-align: center;
+  flex: 1;
+  padding: 10px;
+  background: #e6f0ff;
+  border-radius: 0px;
+}
+
+.stat h3 {
+  font-size: 14px;
+  color: #407bbf;
+}
+
+.stat p {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 5px;
+  color: #1a4c8b;
+}
+
+/* Input */
+.task-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #a2d2ff;
+  border-radius: 8px;
+  outline: none;
+}
+
+.task-input input:focus {
+  border-color: #5aa9e6;
+  box-shadow: 0 0 5px #a2d2ff;
+}
+
+/* Buttons */
+#addBtn {
+  background: #5aa9e6;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#addBtn:hover {
+  background: #407bbf;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task-actions input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #a2d2ff;
+}
+
+#deleteAllBtn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#deleteAllBtn:hover {
+  background: #d94f4f;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 8px 12px;
+  border: 1px solid #a2d2ff;
+  border-radius: 6px;
+  background: #e6f0ff;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #1a4c8b;
+}
+
+.filter-btn:hover {
+  background: #bde0fe;
+}
+
+.filter-btn.active {
+  background: #5aa9e6;
+  color: white;
+  border-color: #5aa9e6;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #e6f0ff;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: #1a4c8b;
+}
+
+.status-completed {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #e68a00;
+  font-weight: bold;
+}
+
+.action-btn {
+  cursor: pointer;
+  margin: 0 5px;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: white;
+  transition: 0.2s;
+}
+
+.complete-btn {
+  background: #5aa9e6;
+}
+
+.complete-btn:hover {
+  background: #407bbf;
+}
+
+.delete-btn {
+  background: #ff6b6b;
+}
+
+.delete-btn:hover {
+  background: #d94f4f;
+}
