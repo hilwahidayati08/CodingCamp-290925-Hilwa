@@ -9,29 +9,38 @@ const searchInput = document.getElementById("searchInput");
 let tasks = [];
 let currentFilter = "all";
 
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadTasks() {
+  const stored = localStorage.getItem("tasks");
+  if (stored) {
+    tasks = JSON.parse(stored);
+  }
+}
+
 function renderTasks() {
   taskList.innerHTML = "";
-
   let filteredTasks = tasks;
 
-  // Filter by button
   if (currentFilter === "completed") {
     filteredTasks = tasks.filter(t => t.completed);
   } else if (currentFilter === "pending") {
     filteredTasks = tasks.filter(t => !t.completed);
   }
 
-  // Search filter
   const searchValue = searchInput.value.toLowerCase();
   filteredTasks = filteredTasks.filter(t => t.name.toLowerCase().includes(searchValue));
 
   if (filteredTasks.length === 0) {
     taskList.innerHTML = `<tr><td colspan="4" style="text-align:center">No tasks found</td></tr>`;
     updateStats();
+    saveTasks();
     return;
   }
 
-  filteredTasks.forEach((task, index) => {
+  filteredTasks.forEach((task) => {
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${task.name}</td>
@@ -48,6 +57,7 @@ function renderTasks() {
   });
 
   updateStats();
+  saveTasks();
 }
 
 function updateStats() {
@@ -62,7 +72,6 @@ function updateStats() {
   document.getElementById("progress").innerText = progress + "%";
 }
 
-// Add Task
 addBtn.addEventListener("click", () => {
   const name = taskInput.value.trim();
   const date = dateInput.value;
@@ -79,25 +88,21 @@ addBtn.addEventListener("click", () => {
   renderTasks();
 });
 
-// Toggle Complete
 function toggleComplete(index) {
   tasks[index].completed = !tasks[index].completed;
   renderTasks();
 }
 
-// Delete Task
 function deleteTask(index) {
   tasks.splice(index, 1);
   renderTasks();
 }
 
-// Delete All
 deleteAllBtn.addEventListener("click", () => {
   tasks = [];
   renderTasks();
 });
 
-// Filter Buttons
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -107,8 +112,7 @@ filterBtns.forEach(btn => {
   });
 });
 
-// Search
 searchInput.addEventListener("input", renderTasks);
 
-// First Render
+loadTasks();
 renderTasks();
